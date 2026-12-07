@@ -1,34 +1,38 @@
-# Pranesh
+name: Metrics
 
-B.Tech Computer Science Engineering student at Lovely Professional University, from Tamil Nadu.
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # refresh every 6 hours
+  workflow_dispatch:          # allow manual runs
+  push:
+    branches: [main]
 
-[Portfolio](https://pranesh-profile.lovable.app) · [LinkedIn](https://www.linkedin.com/in/pranesh301/) · [Instagram](https://instagram.com/_pranzxh_)
+permissions:
+  contents: write
 
----
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: YOUR_USERNAME
 
-## About
+          # Layout
+          base: header, activity, community, repositories, metadata
 
-I build web applications and focus on strong computer science fundamentals and projects that solve real problems.
+          # Plugins similar to the screenshot
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+          plugin_languages: yes
+          plugin_languages_limit: 8
+          plugin_habits: yes
+          plugin_topics: yes
+          plugin_pagespeed: yes
+          plugin_pagespeed_url: https://YOUR-PORTFOLIO-URL
 
-## Skills
-
-**Languages:** Python, C, C++, JavaScript
-**Frontend and backend:** HTML, CSS, React, Node.js
-**Database and tools:** MySQL, Git, GitHub, VS Code
-
-## GitHub stats
-
-<p>
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=default&hide_border=true" />
-  <img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=default&hide_border=true" />
-</p>
-
-## Currently
-
-- Building full-stack projects with React and Node.js
-- Strengthening data structures and algorithms
-- Exploring AI-assisted development workflows
-
-## Contact
-
-Reach me through the links above, or open an issue on any of my repositories.
+          # Output
+          filename: metrics.svg
+          committer_message: "chore: update metrics"
+          committer_branch: main
